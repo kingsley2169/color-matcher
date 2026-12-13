@@ -1,15 +1,15 @@
 {
   "name": "@a.r.i_eze/color-matcher",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "A module to find the closest human-readable name for any color using Lab color space and Delta-E algorithm.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "require": "./dist/index.cjs",
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
+      "import": "./dist/index.js"
     }
   },
   "files": [

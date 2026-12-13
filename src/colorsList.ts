@@ -60,7 +60,7 @@ export const ColorList: Color[] = [
     { hex: "#0E4D92", name: "Denim" },
     { hex: "#1E90FF", name: "Dodger Blue" },
     { hex: "#D70A53", name: "Dogwood Rose" },
-    { hex: "#F5F5F5", name: "Dust Storm" },
+    { hex: "#E5CCC9", name: "Dust Storm" },
     
     // E
     { hex: "#1C1C1C", name: "Eerie Black" },
@@ -139,12 +139,11 @@ export const ColorList: Color[] = [
     { hex: "#93CCEA", name: "Light Sky Blue" },
     { hex: "#FFA07A", name: "Light Salmon (Web)" },
     { hex: "#20B2AA", name: "Light Sea Green (Web)" },
-    { hex: "#D3D3D3", name: "Light Gray (Web)" },
     { hex: "#90EE90", name: "Light Green (Web)" },
     { hex: "#FFB6C1", name: "Light Pink (Web)" },
     { hex: "#FFFFE0", name: "Light Yellow (Web)" },
     { hex: "#ADD8E6", name: "Light Blue (Web)" },
-    { hex: "#FDF5E6", name: "Linen" },
+    { hex: "#FAF0E6", name: "Linen" },
 
     // M
     { hex: "#800000", name: "Maroon" },
@@ -167,8 +166,8 @@ export const ColorList: Color[] = [
     { hex: "#000080", name: "Navy Blue" },
 
     // O
-    { hex: "#FFD700", name: "Old Gold" },
-    { hex: "#DAA520", name: "Old Lace" },
+    { hex: "#CFB53B", name: "Old Gold" },
+    { hex: "#FDF5E6", name: "Old Lace" },
     { hex: "#808000", name: "Olive" },
     { hex: "#6B8E23", name: "Olive Drab" },
     { hex: "#FFA500", name: "Orange" },
@@ -192,26 +191,23 @@ export const ColorList: Color[] = [
     // Q
     { hex: "#8A496B", name: "Quinacridone Magenta" },
     { hex: "#3C3B6E", name: "Queen Blue" },
-    { hex: "#E8CCD7", name: "Quill Gray" },
+    { hex: "#D6D6D1", name: "Quill Gray" },
     { hex: "#A57C00", name: "Quinoline Yellow" },
     { hex: "#86608E", name: "Quinacridone Violet" },
-    { hex: "#5B92E5", name: "Queen Pink" },
+    { hex: "#E8CCD7", name: "Queen Pink" },
     { hex: "#D6CADD", name: "Quartz Gray" },
     { hex: "#E3E4FA", name: "Quartz" },
-    { hex: "#6C6961", name: "Quill Gray" },
 
     // R
-    { hex: "#FF00FF", name: "Red" },
+    { hex: "#FF0000", name: "Red" },
     { hex: "#BC8F8F", name: "Rosy Brown" },
     { hex: "#4169E1", name: "Royal Blue" },
     { hex: "#80461B", name: "Russet" },
     { hex: "#B7410E", name: "Rust" },
-    { hex: "#FF0000", name: "Red (Web)" },
     { hex: "#E30B17", name: "Red Devil" },
     { hex: "#C72C48", name: "Raspberry" },
     { hex: "#E0115F", name: "Ruby" },
     { hex: "#9B111E", name: "Ruby Red" },
-    { hex: "#A52A2A", name: "Red Brown" },
 
     // S
     { hex: "#8B4513", name: "Saddle Brown" },
@@ -241,7 +237,7 @@ export const ColorList: Color[] = [
 
     // V
     { hex: "#EE82EE", name: "Violet" },
-    { hex: "#00FA9A", name: "Viridian" },
+    { hex: "#40826D", name: "Viridian" },
 
     // W
     { hex: "#F5DEB3", name: "Wheat" },
@@ -251,7 +247,7 @@ export const ColorList: Color[] = [
 
     //X 
     { hex: "#1E272C", name: "Xiketic" },
-    { hex: "#4B0082", name: "Xanadu" },
+    { hex: "#738678", name: "Xanadu" },
 
     // Y
     { hex: "#0F4D92", name: "Yale Blue" }, 

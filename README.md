@@ -43,12 +43,12 @@ pnpm add @a.r.i_eze/color-matcher
 The `findNearestColor` function is the primary entry point. It takes a hex color string and returns the closest match from its internal color list.
 
 ```javascript
-import { findNearestColor } from 'color-matcher';
+import { findNearestColor } from '@a.r.i_eze/color-matcher';
 
 const match = findNearestColor('#FF1000');
 
 if (match) {
-  console.log(match.name);     // "Red (Web)"
+  console.log(match.name);     // "Red"
   console.log(match.hex);      // "#FF0000"
   console.log(match.distance); // A small number indicating the difference
 }
@@ -59,7 +59,7 @@ if (match) {
 The library defaults to the basic `CIE76` formula. For more perceptually uniform results, you can specify `CIE94` or the recommended `CIEDE2000`.
 
 ```javascript
-import { findNearestColor } from 'color-matcher';
+import { findNearestColor } from '@a.r.i_eze/color-matcher';
 
 // Using CIEDE2000 (recommended for best accuracy)
 const match2000 = findNearestColor('#008081', { formula: '2000' });
@@ -75,7 +75,7 @@ console.log(match94.name); // "Teal"
 You can provide your own list of colors. For the best performance, pre-calculate the Lab values for your custom list using the exported utility functions.
 
 ```javascript
-import { findNearestColor, rgbToLab, hexToRgb } from 'color-matcher';
+import { findNearestColor, rgbToLab, hexToRgb } from '@a.r.i_eze/color-matcher';
 
 const myPalette = [
   { name: 'My Brand Red', hex: '#D92027' },
@@ -113,7 +113,7 @@ Finds a list of colors that are close to the input color. Returns an array of `C
 #### Example
 
 ```javascript
-import { findAllClosestColors } from 'color-matcher';
+import { findAllClosestColors } from '@a.r.i_eze/color-matcher';
 
 // Get the top 3 closest colors
 const top3 = findAllClosestColors('#FF1A00', { count: 3, formula: '2000' });
@@ -161,6 +161,33 @@ You can also use the Delta E functions directly if you have Lab color values.
 ### Color Conversion Utilities
 
 The library exports several color conversion utilities: `hexToRgb`, `rgbToLab`, `rgbToXyz`, and `xyzToLab`.
+
+## Changes in 1.1.0
+
+Several entries in the built-in color list had the wrong hex code or duplicated another entry. If you match on color names, check these.
+
+**Fixed hex codes**
+
+| Name | Old | New |
+|---|---|---|
+| Red | `#FF00FF` | `#FF0000` |
+| Old Lace | `#DAA520` | `#FDF5E6` |
+| Linen | `#FDF5E6` | `#FAF0E6` |
+| Xanadu | `#4B0082` | `#738678` |
+| Viridian | `#00FA9A` | `#40826D` |
+| Old Gold | `#FFD700` | `#CFB53B` |
+| Dust Storm | `#F5F5F5` | `#E5CCC9` |
+| Quill Gray | `#E8CCD7` | `#D6D6D1` |
+| Queen Pink | `#5B92E5` | `#E8CCD7` |
+
+**Removed colors**
+
+| Name | Hex | Use instead |
+|---|---|---|
+| Red (Web) | `#FF0000` | Red |
+| Red Brown | `#A52A2A` | Brown |
+| Light Gray (Web) | `#D3D3D3` | Light Grey |
+| Quill Gray (second entry) | `#6C6961` | Quill Gray (`#D6D6D1`) |
 
 ## Contributing
 
