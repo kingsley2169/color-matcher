@@ -48,7 +48,7 @@ import { findNearestColor } from '@a.r.i_eze/color-matcher';
 const match = findNearestColor('#FF1000');
 
 if (match) {
-  console.log(match.name);     // "Red (Web)"
+  console.log(match.name);     // "Red"
   console.log(match.hex);      // "#FF0000"
   console.log(match.distance); // A small number indicating the difference
 }
