@@ -162,6 +162,33 @@ You can also use the Delta E functions directly if you have Lab color values.
 
 The library exports several color conversion utilities: `hexToRgb`, `rgbToLab`, `rgbToXyz`, and `xyzToLab`.
 
+## Changes in 1.1.0
+
+Several entries in the built-in color list had the wrong hex code or duplicated another entry. If you match on color names, check these.
+
+**Fixed hex codes**
+
+| Name | Old | New |
+|---|---|---|
+| Red | `#FF00FF` | `#FF0000` |
+| Old Lace | `#DAA520` | `#FDF5E6` |
+| Linen | `#FDF5E6` | `#FAF0E6` |
+| Xanadu | `#4B0082` | `#738678` |
+| Viridian | `#00FA9A` | `#40826D` |
+| Old Gold | `#FFD700` | `#CFB53B` |
+| Dust Storm | `#F5F5F5` | `#E5CCC9` |
+| Quill Gray | `#E8CCD7` | `#D6D6D1` |
+| Queen Pink | `#5B92E5` | `#E8CCD7` |
+
+**Removed colors**
+
+| Name | Hex | Use instead |
+|---|---|---|
+| Red (Web) | `#FF0000` | Red |
+| Red Brown | `#A52A2A` | Brown |
+| Light Gray (Web) | `#D3D3D3` | Light Grey |
+| Quill Gray (second entry) | `#6C6961` | Quill Gray (`#D6D6D1`) |
+
 ## Contributing
 
 Contributions are welcome! Whether you're fixing a bug, adding a feature, or improving documentation, your help is appreciated.
