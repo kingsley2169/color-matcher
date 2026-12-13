@@ -1,10 +1,5 @@
 // Conversions
-export {
-  hexToRgb,
-  rgbToXyz,
-  xyzToLab,
-  rgbToLab,
-} from "./conversions.js";
+export { hexToRgb, rgbToXyz, xyzToLab, rgbToLab, } from "./conversions.js";
 export type { RGB, Lab } from "./conversions.js";
 
 // Delta-E formulas

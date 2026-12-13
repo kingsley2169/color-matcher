@@ -20,6 +20,23 @@ const deltaEFormulas = {
   "2000": deltaE2000,
 };
 
+type Formula = keyof typeof deltaEFormulas;
+
+/**
+ * Returns the Delta E function for `formula`.
+ * Throws a RangeError if `formula` is not one of "76", "94" or "2000",
+ * which can happen when the library is called from plain JavaScript.
+ */
+const getDeltaE = (formula: Formula) => {
+  // The typeof check matters: Object.hasOwn would accept the number 2000.
+  if (typeof formula !== "string" || !Object.hasOwn(deltaEFormulas, formula)) {
+    throw new RangeError(
+      `Invalid formula: ${JSON.stringify(formula)}. Expected "76", "94" or "2000".`
+    );
+  }
+  return deltaEFormulas[formula];
+};
+
 export const findNearestColor = (
   inputHex: string,
   options: FindNearestColorOptions = {}
@@ -32,6 +49,7 @@ export const findNearestColor = (
     throw new Error(`Invalid color format. Please provide a valid hex color.`);
   }
 
+  const deltaE = getDeltaE(formula);
   const list = colorList ?? getColorListWithLab();
 
   // Exact match first
@@ -48,8 +66,6 @@ export const findNearestColor = (
 
   let nearest: ColorWithLab | null = null;
   let minDiff = Infinity;
-
-  const deltaE = deltaEFormulas[formula];
 
   for (const color of list) {
     const diff = deltaE(targetLab, color.lab);
@@ -73,15 +89,33 @@ export const findNearestColor = (
 export interface FindAllClosestColorsOptions extends FindNearestColorOptions {
   /**
    * The number of closest colors to return. Defaults to 5.
+   * Must be a non-negative integer.
    * This option is ignored if `threshold` is set.
    */
   count?: number;
   /**
    * The maximum distance for a color to be considered "close".
+   * Must be a non-negative number (`Infinity` returns every color).
    * If set, this option takes precedence over `count`.
    */
   threshold?: number;
 }
+
+const validateCount = (count: number): void => {
+  if (typeof count !== "number" || !Number.isInteger(count) || count < 0) {
+    throw new RangeError(
+      `Invalid count: ${String(count)}. Expected a non-negative integer.`
+    );
+  }
+};
+
+const validateThreshold = (threshold: number): void => {
+  if (typeof threshold !== "number" || Number.isNaN(threshold) || threshold < 0) {
+    throw new RangeError(
+      `Invalid threshold: ${String(threshold)}. Expected a non-negative number.`
+    );
+  }
+};
 
 /**
  * Finds a list of the closest human-readable color names for a given hex color.
@@ -103,8 +137,14 @@ export const findAllClosestColors = (
     throw new Error(`Invalid color format. Please provide a valid hex color.`);
   }
 
+  const deltaE = getDeltaE(formula);
+  if (threshold !== undefined) {
+    validateThreshold(threshold);
+  } else {
+    validateCount(count);
+  }
+
   const list = colorList ?? getColorListWithLab();
-  const deltaE = deltaEFormulas[formula];
 
   const targetLab = rgbToLab(hexToRgb(normalizedHex));
 

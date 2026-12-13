@@ -103,12 +103,21 @@ console.log(match.name); // "My Brand Red"
 
 Finds a list of colors that are close to the input color. Returns an array of `ColorMatch` objects, sorted by distance (closest first).
 
--   `inputHex: string`: The color to match, as a hex string (e.g., `#RRGGBB`).
+-   `inputHex: string`: The color to match, as a hex string (`#RRGGBB` or `RRGGBB`, any case). An 8-digit hex with an alpha channel is accepted and the alpha is ignored.
 -   `options?: FindAllClosestColorsOptions`:
-    -   `count?: number`: The number of closest colors to return. Defaults to `5`. This option is ignored if `threshold` is set.
-    -   `threshold?: number`: The maximum distance for a color to be considered "close". If set, this option takes precedence over `count`.
+    -   `count?: number`: The number of closest colors to return. Must be a whole number, `0` or greater. Defaults to `5`. This option is ignored if `threshold` is set.
+    -   `threshold?: number`: The maximum distance for a color to be considered "close". Must be `0` or greater; `Infinity` returns every color. If set, this option takes precedence over `count`.
     -   `formula?: '76' | '94' | '2000'`: The Delta E formula to use. Defaults to `'76'`.
-    -   `colorList?: ColorWithLab[]`: A custom array of colors to match against.
+    -   `colorList?: ColorWithLab[]`: A custom array of colors to match against. Defaults to the built-in list.
+
+Returns an array of `ColorMatch` objects, or an empty array if nothing matches (e.g. with an empty `colorList`, or when no color is within `threshold`).
+
+Throws:
+
+-   an `Error` if `inputHex` is not a valid hex color. This is checked first.
+-   a `RangeError` if `formula` is not `'76'`, `'94'` or `'2000'`.
+-   a `RangeError` if `count` is negative, a fraction, `NaN`, `Infinity` or not a number. `count` is not checked when `threshold` is set.
+-   a `RangeError` if `threshold` is negative, `NaN` or not a number.
 
 #### Example
 
@@ -126,16 +135,37 @@ console.log(withinThreshold.map(c => c.name));
 
 ### `findNearestColor(inputHex, options?)`
 
--   `inputHex: string`: The color to match, as a hex string (e.g., `#RRGGBB` or `RRGGBB`).
+-   `inputHex: string`: The color to match, as a hex string (`#RRGGBB` or `RRGGBB`, any case). An 8-digit hex with an alpha channel is accepted and the alpha is ignored.
 -   `options?: FindNearestColorOptions`:
     -   `formula?: '76' | '94' | '2000'`: The Delta E formula to use. Defaults to `'76'`.
-    -   `colorList?: ColorWithLab[]`: A custom array of colors to match against. Defaults to the built-in `ColorListWithLab`.
+    -   `colorList?: ColorWithLab[]`: A custom array of colors to match against. Defaults to the built-in list (see `getColorListWithLab()`).
 
-Returns a `ColorMatch` object, or `null` if no match is found (e.g. with an empty `colorList`). Throws an error if the input color format is invalid.
+Returns a `ColorMatch` object, or `null` if no match is found (e.g. with an empty `colorList`).
+
+Throws:
+
+-   an `Error` if `inputHex` is not a valid hex color. This is checked first.
+-   a `RangeError` if `formula` is not `'76'`, `'94'` or `'2000'`, even when the input is an exact match.
+
+### Errors
+
+Invalid input is reported by throwing, never by returning `null` or an empty array. Option errors are `RangeError`s whose message names the bad value, so they can be told apart from an invalid color:
+
+```javascript
+try {
+  findAllClosestColors('#FF1A00', { count: -1 });
+} catch (e) {
+  if (e instanceof RangeError) {
+    console.error(e.message); // "Invalid count: -1. Expected a non-negative integer."
+  }
+}
+```
+
+TypeScript users get most of these checks from the option types; the runtime checks matter most when calling the library from plain JavaScript.
 
 ### `ColorMatch` Type
 
-The object returned by `findNearestColor`.
+The object returned by `findNearestColor`, and the type of each item returned by `findAllClosestColors`.
 
 ```typescript
 interface ColorMatch {
@@ -198,8 +228,9 @@ To contribute, please follow these steps:
 1.  **Fork the repository** and create your branch from `main`.
 2.  **Run `npm install`** to set up the development environment.
 3.  **Make your changes** and add tests for them.
-4.  **Ensure the test suite passes** with `npm test`.
-5.  **Submit a pull request** with a clear description of your changes.
+4.  **Ensure the test suite passes** with `npm test`. This starts Vitest in watch mode; use `npx vitest run` for a single run.
+5.  **Check test coverage** with `npm run coverage`. It prints a summary in the terminal and writes an HTML report to `coverage/index.html`.
+6.  **Submit a pull request** with a clear description of your changes.
 
 ## License
 
