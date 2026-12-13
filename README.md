@@ -192,6 +192,20 @@ You can also use the Delta E functions directly if you have Lab color values.
 
 The library exports several color conversion utilities: `hexToRgb`, `rgbToLab`, `rgbToXyz`, and `xyzToLab`.
 
+## Changes in 1.2.0
+
+`findNearestColor` and `findAllClosestColors` now check their options and throw a `RangeError` for invalid values, with a message that names the value. Before, these values were accepted without an error and usually crashed or gave a wrong result. TypeScript's option types already block them, so this mainly affects calls from plain JavaScript.
+
+| Option | Now throws for | Before |
+|---|---|---|
+| `formula` | anything other than the strings `'76'`, `'94'` or `'2000'` | Unknown values crashed with `deltaE is not a function`, or returned a match without one if the input was an exact match. The number `2000` worked like `'2000'`. |
+| `count` | negative numbers, fractions, `NaN`, `Infinity`, non-numbers | `-1` returned every color but the last, fractions were rounded down, `NaN` and `null` returned nothing, `Infinity` returned every color, and `"3"` worked like `3`. |
+| `threshold` | negative numbers, `NaN`, non-numbers | Negative numbers, `NaN` and `null` returned nothing, and `"30"` worked like `30`. |
+
+**If you upgrade:** values that used to work by accident now throw. Pass `formula` as a string, `count` and `threshold` as numbers, and use `threshold: Infinity` (not `count: Infinity`) to get every color.
+
+`count` is not checked when `threshold` is set, because it is ignored then. An invalid hex color still throws the same `Error` as before, and is checked first. See [Errors](#errors).
+
 ## Changes in 1.1.0
 
 Several entries in the built-in color list had the wrong hex code or duplicated another entry. If you match on color names, check these.
