@@ -43,7 +43,7 @@ pnpm add @a.r.i_eze/color-matcher
 The `findNearestColor` function is the primary entry point. It takes a hex color string and returns the closest match from its internal color list.
 
 ```javascript
-import { findNearestColor } from 'color-matcher';
+import { findNearestColor } from '@a.r.i_eze/color-matcher';
 
 const match = findNearestColor('#FF1000');
 
@@ -59,7 +59,7 @@ if (match) {
 The library defaults to the basic `CIE76` formula. For more perceptually uniform results, you can specify `CIE94` or the recommended `CIEDE2000`.
 
 ```javascript
-import { findNearestColor } from 'color-matcher';
+import { findNearestColor } from '@a.r.i_eze/color-matcher';
 
 // Using CIEDE2000 (recommended for best accuracy)
 const match2000 = findNearestColor('#008081', { formula: '2000' });
@@ -75,7 +75,7 @@ console.log(match94.name); // "Teal"
 You can provide your own list of colors. For the best performance, pre-calculate the Lab values for your custom list using the exported utility functions.
 
 ```javascript
-import { findNearestColor, rgbToLab, hexToRgb } from 'color-matcher';
+import { findNearestColor, rgbToLab, hexToRgb } from '@a.r.i_eze/color-matcher';
 
 const myPalette = [
   { name: 'My Brand Red', hex: '#D92027' },
@@ -113,7 +113,7 @@ Finds a list of colors that are close to the input color. Returns an array of `C
 #### Example
 
 ```javascript
-import { findAllClosestColors } from 'color-matcher';
+import { findAllClosestColors } from '@a.r.i_eze/color-matcher';
 
 // Get the top 3 closest colors
 const top3 = findAllClosestColors('#FF1A00', { count: 3, formula: '2000' });
